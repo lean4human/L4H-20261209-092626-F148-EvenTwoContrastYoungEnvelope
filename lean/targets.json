@@ -24,6 +24,30 @@
           "value": "这个精确包络衡量密度与两个输入模的对比度给定时，扩展 Young 不等式的最大相对违背量。公式给出了每个正偶数维上该量对两个对比度的联合依赖。"
         }
       },
+      "review": {
+        "boundary_cases": "The allowed zero contrasts give supremum zero. The η=1 endpoint admits nonzero singular inputs and recovers Corollary 5.20. Density δ=1 is excluded by the source's positive definite convention.",
+        "correspondence": {
+          "conclusion": "The nonempty and bounded-above set of relative violations has real supremum 4δη/(1+η²−2δη), the value of the witness from Proposition 5.22.",
+          "correspondence": "Use n=2r, identify η with the source's δ′, and use the real parts of weighted traces of positive semidefinite arguments. Positivity of R follows from the density and input domain. Nonemptiness and boundedness make the intended real supremum explicit.",
+          "definitions": "Sections 3.1–3.2 fix the trace, modulus and spectral Michelson contrast. Section 3.4 defines relative violation, Table 3 item 8 sets N=R, and §3.8 fixes the common modulus contrast.",
+          "hypotheses": "Every positive even dimension with positive definite density at contrast 0≤δ<1 and two independent nonzero complex matrix inputs whose moduli both have contrast 0≤η≤1.",
+          "reviewer": "site-review-d2Av6yTtDfZ6w7QTMDDY_5blrHV4TS6ctpSuxz6nfJ4",
+          "scope": "The selected equality is the last clause of Conjecture 11.1 for Table 3 item 8. Conjecture 5.24 concerns positive inputs, and the other four clauses of Conjecture 11.1 address other items.",
+          "source_statement": "ArXiv:2610.34388v1, Conjecture 11.1 final clause, p. 57, https://arxiv.org/html/2610.34388v1#S11.Thmtheorem1. The same equality is conjectured after Proposition 5.22, p. 23, https://arxiv.org/html/2610.34388v1#S5.SS6.p7."
+        },
+        "dependencies": "The frozen proposition imports Mathlib.Analysis.Matrix.Order. The proof adapter imports the pinned TrureTuring module at 837f9c718ae0607cf45876459311ba4677717d22 and invokes its public result.",
+        "domains": "Natural numbers r≥1, complex square matrices indexed by Fin (2*r), and real contrasts and quotient values.",
+        "evidence": {
+          "audit_sha256": "9d2a119f05f358d5000310e6221e04f4802305b8725e959c5e09f06d97fac856",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ca4e5dcdf45278573549c9088fb3ba04cbac234f63a0de74a3456d9fc20f0372"
+        },
+        "nonvacuity": "Repeat the witness of Proposition 5.22 with density block diag(κ,1) and A=B given by the swap times diag(ℓ,1), where κ=(1+δ)/(1−δ) and ℓ=(1−η)/(1+η). Its quotient denominator is r(1+κℓ²)>0.",
+        "preparer": "site-publication-20ae4845fc7e8ade4d64faf4cd9616bcb6025bc6",
+        "reviewer": "site-review-d2Av6yTtDfZ6w7QTMDDY_5blrHV4TS6ctpSuxz6nfJ4",
+        "source_sha256": "59bbef1306713ca0138c9050556d5cab59da57259c1a11e039d809ab1475ec3f",
+        "target_digest": "63d95fb0ef6461a9cdf6d899a1868b0d3534ea7fb2bdd72903c9ea94fee7b16d"
+      },
       "source": {
         "authors": [
           "Sami Abdullah Abed",
@@ -36,7 +60,7 @@
         "revision": "20ae4845fc7e8ade4d64faf4cd9616bcb6025bc6",
         "sha256": "59bbef1306713ca0138c9050556d5cab59da57259c1a11e039d809ab1475ec3f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "63d95fb0ef6461a9cdf6d899a1868b0d3534ea7fb2bdd72903c9ea94fee7b16d"
     }
   }

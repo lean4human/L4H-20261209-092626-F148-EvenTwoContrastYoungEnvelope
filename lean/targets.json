@@ -9,5 +9,35 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-092626-F148-EvenTwoContrastYoungEnvelope",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Fix a positive even integer $n$, a density contrast $0\\leq\\delta<1$ and a modulus contrast $0\\leq\\eta\\leq1$. On $M_n(\\mathbb C)$, write $\\phi_\\rho(X)=\\operatorname{Tr}(\\rho X)$ and $|X|=(X^*X)^{1/2}$. For a nonzero positive semidefinite matrix $T$, its Michelson contrast is\n$$\n\\operatorname{OMC}(T)=\\frac{\\lambda_{\\max}(T)-\\lambda_{\\min}(T)}{\\lambda_{\\max}(T)+\\lambda_{\\min}(T)}.\n$$\n\nLet $\\rho$ range over positive definite matrices with $\\operatorname{OMC}(\\rho)=\\delta$, and let $A,B$ range independently over nonzero complex matrices with $\\operatorname{OMC}(|A|)=\\operatorname{OMC}(|B|)=\\eta$. Set\n$$\nL=\\phi_\\rho(|AB^*|),\\qquad\nR=\\tfrac12\\bigl(\\phi_\\rho(A^*A)+\\phi_\\rho(B^*B)\\bigr).\n$$\nThe conjecture states that the supremum of $(L-R)/R$ over all these triples is\n$$\nV_n(\\delta,\\eta)=\\frac{4\\delta\\eta}{1+\\eta^2-2\\delta\\eta}.\n$$",
+          "title": "Sharp two-contrast envelope for the extended Young inequality in even dimensions",
+          "value": "The sharp envelope quantifies the largest relative failure of the extended Young inequality when the density and both input moduli have prescribed contrasts. Its formula gives the joint dependence on the two contrasts in every positive even dimension."
+        },
+        "zh": {
+          "statement": "固定正偶数 $n$、密度对比度 $0\\leq\\delta<1$ 和模的对比度 $0\\leq\\eta\\leq1$。在 $M_n(\\mathbb C)$ 上，记 $\\phi_\\rho(X)=\\operatorname{Tr}(\\rho X)$ 和 $|X|=(X^*X)^{1/2}$。非零半正定矩阵 $T$ 的米歇尔逊对比度为\n$$\n\\operatorname{OMC}(T)=\\frac{\\lambda_{\\max}(T)-\\lambda_{\\min}(T)}{\\lambda_{\\max}(T)+\\lambda_{\\min}(T)}.\n$$\n\n令 $\\rho$ 遍历满足 $\\operatorname{OMC}(\\rho)=\\delta$ 的正定矩阵，令 $A,B$ 各自遍历满足 $\\operatorname{OMC}(|A|)=\\operatorname{OMC}(|B|)=\\eta$ 的非零复矩阵。置\n$$\nL=\\phi_\\rho(|AB^*|),\\qquad\nR=\\tfrac12\\bigl(\\phi_\\rho(A^*A)+\\phi_\\rho(B^*B)\\bigr).\n$$\n猜想断言，在所有这些三元组上，$(L-R)/R$ 的上确界为\n$$\nV_n(\\delta,\\eta)=\\frac{4\\delta\\eta}{1+\\eta^2-2\\delta\\eta}.\n$$",
+          "title": "偶数维扩展 Young 不等式的精确双对比度包络",
+          "value": "这个精确包络衡量密度与两个输入模的对比度给定时，扩展 Young 不等式的最大相对违背量。公式给出了每个正偶数维上该量对两个对比度的联合依赖。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Sami Abdullah Abed",
+          "Irina Nikolaeva",
+          "Andrej Novikov"
+        ],
+        "locator": "Conjecture 11.1, final clause, p. 57, “the lower bound of Proposition 5.22 is the two-contrast envelope of item 8 for even n.” The same claim follows Proposition 5.22 on p. 23.",
+        "path": "README.md",
+        "prior_credit": "Abed, Nikolaeva and Novikov prove the attainable repeated-block lower bound in Proposition 5.22. Corollary 5.20 gives the unrestricted item-8 envelope and settles the endpoint η=1. TrureTuring proves the matching upper bound and even-dimensional attainment over the full prescribed contrast range in AbedNikolaevaNovikovTwoContrastYoung.result at 837f9c718ae0607cf45876459311ba4677717d22.",
+        "revision": "20ae4845fc7e8ade4d64faf4cd9616bcb6025bc6",
+        "sha256": "59bbef1306713ca0138c9050556d5cab59da57259c1a11e039d809ab1475ec3f"
+      },
+      "state": "preparing",
+      "target_digest": "63d95fb0ef6461a9cdf6d899a1868b0d3534ea7fb2bdd72903c9ea94fee7b16d"
+    }
+  }
 }

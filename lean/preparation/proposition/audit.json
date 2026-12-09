@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The smallest dimension is two. Contrast δ=0 admits scalar positive densities. The endpoint δ=1 would require singular density and lies outside the claim.",
+      "clause": "dimension-and-density",
+      "conclusion": "The Lean dimension and density binders preserve the full even-dimensional claim and the δ interval of the source.",
+      "definitions": "Writing n=2r with r≥1 ranges over exactly the positive even dimensions. Fin (2*r) indexes a complex square matrix of that size.",
+      "dependencies": "Mathlib supplies natural-number indices, complex matrices and Matrix.PosDef. The dimension substitution is elementary arithmetic.",
+      "hypotheses": "The density is positive definite and has Michelson contrast δ. A density of any positive scale is admissible.",
+      "nonvacuity": "With κ=(1+δ)/(1−δ), the density diag(κ I_r,I_r) is positive definite and has contrast δ for every permitted δ.",
+      "quantifiers": "The envelope is asserted for every positive even dimension and every density contrast in [0,1). The density ranges over the eligible matrices at each of those parameters.",
+      "scope_and_credit": "Section 3.1 sets the positive definite density convention and Proposition 5.22 and Conjecture 11.1 specify the even-dimensional range.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The square root is defined for singular Gram matrices. It also gives zero when the product AB* vanishes, which is allowed.",
+      "clause": "weighted-trace-and-modulus",
+      "conclusion": "The left side is the weighted trace of |AB*| with the adjoint on B. The right side uses the same functional on |A|² and |B|².",
+      "definitions": "Matrix.trace is the ordinary trace. CFC.abs X is the positive square root of Xᴴ * X. The real part selects the weighted trace's real value on positive semidefinite arguments.",
+      "dependencies": "Mathlib supplies Matrix.trace, the conjugate transpose, Complex.re and the CFC modulus on complex matrices.",
+      "hypotheses": "Positive definiteness of ρ and positive semidefiniteness of each argument make Tr(ρX) real via cyclicity, since the conjugate trace is Tr(Xρ).",
+      "nonvacuity": "The repeated block A=B with entries 1 and ℓ in the off-diagonal positions yields |AB*|=AA* and provides a triple on which both sides are defined.",
+      "quantifiers": "The weighted trace is evaluated with the same density on the product modulus and on both input Gram matrices for every admissible triple.",
+      "scope_and_credit": "Section 3.1 defines the matrix trace and modulus conventions, and Table 3 item 8 fixes the product to which the modulus is applied.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal positive extrema give contrast zero. A zero minimum with positive maximum gives contrast one, and the sum of the extrema stays positive.",
+      "clause": "michelson-contrast",
+      "conclusion": "The two spectral extrema enter in the order maximum minus minimum divided by maximum plus minimum, giving the source's dimensionless contrast.",
+      "definitions": "For positive semidefinite complex matrices, the real spectrum consists of their real eigenvalues. In positive dimension, its supremum and infimum are the largest and smallest eigenvalues.",
+      "dependencies": "The formula uses Mathlib's real spectrum and the real supremum and infimum. The applicable spectral interpretation follows from the finite-dimensional Hermitian spectral theorem.",
+      "hypotheses": "Each use is on the positive definite density or the nonzero positive semidefinite modulus of a nonzero input, so the largest eigenvalue is positive.",
+      "nonvacuity": "The density diag(κ I_r,I_r) and the modulus diag(ℓ I_r,I_r) realize the required contrasts using κ=(1+δ)/(1−δ) and ℓ=(1−η)/(1+η).",
+      "quantifiers": "The same spectral formula is applied to the density and separately to both input moduli for every triple in the value set.",
+      "scope_and_credit": "Section 3.2 supplies the spectral formula for invertible positive operators. Section 3.8 and Proposition 5.22 include singular nonzero moduli at δ′=1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At η=0 the moduli are positive scalar matrices. At η=1 both moduli are singular and nonzero.",
+      "clause": "independent-inputs-and-common-contrast",
+      "conclusion": "Every quotient from the source domain contributes to the Lean value set. A and B may coincide, as in the lower-bound construction.",
+      "definitions": "η is the paper's δ′. Each input contrast is computed on its modulus, so it is a contrast of singular values.",
+      "dependencies": "Lean uses independent matrix binders, CFC.abs, and the preceding youngMichelsonContrast definition to express the source constraints.",
+      "hypotheses": "The common contrast imposes two equalities. The hypotheses permit arbitrary complex input matrices with independent orientations and require each input to be nonzero.",
+      "nonvacuity": "For ℓ=(1−η)/(1+η), the block input with off-diagonal blocks I_r and ℓ I_r remains nonzero even at ℓ=0. Taking B=A satisfies both equalities for the witness.",
+      "quantifiers": "For every η in [0,1], the existential triple in each quotient-set membership ranges over ρ, A and B separately at the fixed dimension.",
+      "scope_and_credit": "Table 3 item 8 says A,B are arbitrary. Section 3.8 fixes the same modulus contrast for both, and Proposition 5.22 chooses equal inputs for its witness.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At η=1 the nonzero singular inputs still have positive weighted Gram traces. The formula also accepts negative or zero values of L−R.",
+      "clause": "normalizer-and-relative-violation",
+      "conclusion": "The quotient subtracts R from L and divides by R. Taking the real trace components preserves the signs and quotient of these real scalars.",
+      "definitions": "Table 3 sets N=R for item 8. In Lean the average of the two weighted Gram traces represents R in the subtraction, in the denominator and in the positivity guard.",
+      "dependencies": "The matrix identities |X|²=XᴴX and cyclicity of trace justify the translation. Mathlib supplies the Gram products and real division.",
+      "hypotheses": "For ρ positive definite and X nonzero, the weighted Gram trace is positive, as its cyclic form is the squared Hilbert–Schmidt norm of Xρ^(1/2). Thus R>0 follows from the domain.",
+      "nonvacuity": "The repeated-block witness has R=r(1+κℓ²)>0 after choosing the density's smaller eigenvalue to be one, so it belongs to the quotient set.",
+      "quantifiers": "The set collects precisely the real numbers v that arise as this quotient for some eligible triple at the fixed n, δ and η.",
+      "scope_and_credit": "Section 3.4 fixes the relative violation convention and §3.8 gives the two-contrast value set. Table 3 fixes item 8's R as its normalizer.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The value is zero when δ=0 or η=0, consistent with Proposition 3.5 and the witness. At η=1 it is 2δ/(1−δ), as in Corollary 5.20.",
+      "clause": "sharp-supremum",
+      "conclusion": "Equality of the supremum asserts a universal upper bound and sharpness. The paper already constructs an attaining value, leaving precisely the matching universal upper bound.",
+      "definitions": "Set.Nonempty and BddAbove ensure sSup has the intended least-upper-bound meaning on this subset of ℝ. The displayed constant is the fraction in Proposition 5.22.",
+      "dependencies": "The target uses Mathlib's real sSup. The pinned TrureTuring result combines values_upper_bound and envelope_attained by the two inequalities for sSup.",
+      "hypotheses": "The claim uses the declared dimension and contrast hypotheses. The scalar denominator (1−η)²+2η(1−δ) is positive, by the first term at η=0 and by the second at η>0.",
+      "nonvacuity": "The repeated two-by-two block produces the displayed value in every positive even dimension. It proves nonemptiness, and the universal bound proves boundedness above.",
+      "quantifiers": "The exact real supremum is claimed at each r≥1, δ in [0,1) and η in [0,1], over the entire set of admissible quotient values.",
+      "scope_and_credit": "The equality is the final clause of the three authors' Conjecture 11.1, also stated after Proposition 5.22. The paper supplies the attainable lower bound, and the fixed TrureTuring theorem supplies the complete Lean proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ca4e5dcdf45278573549c9088fb3ba04cbac234f63a0de74a3456d9fc20f0372",
+  "repository": "lean4human/L4H-20261209-092626-F148-EvenTwoContrastYoungEnvelope",
+  "reviewer_operation": "site-review-d2Av6yTtDfZ6w7QTMDDY_5blrHV4TS6ctpSuxz6nfJ4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The final clause of Conjecture 11.1 and the paragraph after Proposition 5.22 ask for the same equality. The frozen text and target preserve every positive even dimension, the positive definite density of prescribed contrast, both independently varying inputs of the same prescribed modulus contrast, the item-8 weighted trace expressions, and N=R. The nonzero modulus requirement makes its contrast defined. The extra positivity guard holds on the whole domain, and the two set-existence conclusions identify the ordinary real supremum. Proposition 5.22 proves attainment of the conjectured value. The pinned TrureTuring result proves the upper bound and combines it with even-dimensional attainment at every allowed pair, including the endpoints.",
+  "source_digest": "59bbef1306713ca0138c9050556d5cab59da57259c1a11e039d809ab1475ec3f",
+  "target_id": "proposition"
+}

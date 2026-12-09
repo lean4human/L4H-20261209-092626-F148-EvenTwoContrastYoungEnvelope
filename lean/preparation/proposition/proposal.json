@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Fix a positive even integer $n$, a density contrast $0\\leq\\delta<1$",
+      "id": "dimension-and-density",
+      "lean_fragment": "∀ (r : ℕ), 1 ≤ r →\n    ∀ (δ : ℝ), 0 ≤ δ → δ < 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "write $\\phi_\\rho(X)=\\operatorname{Tr}(\\rho X)$ and $|X|=(X^*X)^{1/2}$.",
+      "id": "weighted-trace-and-modulus",
+      "lean_fragment": "(ρ * CFC.abs (A * Bᴴ)).trace.re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\operatorname{OMC}(T)=\\frac{\\lambda_{\\max}(T)-\\lambda_{\\min}(T)}{\\lambda_{\\max}(T)+\\lambda_{\\min}(T)}.",
+      "id": "michelson-contrast",
+      "lean_fragment": "(sSup (spectrum ℝ T) - sInf (spectrum ℝ T)) /\n    (sSup (spectrum ℝ T) + sInf (spectrum ℝ T))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $A,B$ range independently over nonzero complex matrices with $\\operatorname{OMC}(|A|)=\\operatorname{OMC}(|B|)=\\eta$.",
+      "id": "independent-inputs-and-common-contrast",
+      "lean_fragment": "ρ.PosDef ∧ A ≠ 0 ∧ B ≠ 0 ∧\n    youngMichelsonContrast ρ = δ ∧\n    youngMichelsonContrast (CFC.abs A) = η ∧\n    youngMichelsonContrast (CFC.abs B) = η",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture states that the supremum of $(L-R)/R$ over all these triples is",
+      "id": "normalizer-and-relative-violation",
+      "lean_fragment": "0 < ((ρ * (Aᴴ * A)).trace.re + (ρ * (Bᴴ * B)).trace.re) / 2 ∧\n    v = ((ρ * CFC.abs (A * Bᴴ)).trace.re -\n          ((ρ * (Aᴴ * A)).trace.re + (ρ * (Bᴴ * B)).trace.re) / 2) /\n        (((ρ * (Aᴴ * A)).trace.re + (ρ * (Bᴴ * B)).trace.re) / 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "V_n(\\delta,\\eta)=\\frac{4\\delta\\eta}{1+\\eta^2-2\\delta\\eta}.",
+      "id": "sharp-supremum",
+      "lean_fragment": "(youngTwoContrastValues (2 * r) δ η).Nonempty ∧\n        BddAbove (youngTwoContrastValues (2 * r) δ η) ∧\n        sSup (youngTwoContrastValues (2 * r) δ η) = 4 * δ * η / (1 + η ^ 2 - 2 * δ * η)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-20ae4845fc7e8ade4d64faf4cd9616bcb6025bc6",
+  "reading": {
+    "en": {
+      "contribution": "The target determines the exact supremum of the relative violation in every positive even matrix dimension at each allowed pair of contrasts.",
+      "credit": "Sami Abdullah Abed, Irina Nikolaeva and Andrej Novikov state the equality in Conjecture 11.1 of arXiv:2610.34388v1 and prove the attainable lower bound in Proposition 5.22. TrureTuring's pinned result proves the full equality, including the matching universal upper bound.",
+      "motivation": "The sharp violation quantifies the combined effect of noncentral density and nonscalar input moduli on the extended Young inequality.",
+      "statement": "Fix a positive even integer $n$, a density contrast $0\\leq\\delta<1$ and a modulus contrast $0\\leq\\eta\\leq1$. On $M_n(\\mathbb C)$, write $\\phi_\\rho(X)=\\operatorname{Tr}(\\rho X)$ and $|X|=(X^*X)^{1/2}$. For a nonzero positive semidefinite matrix $T$, its Michelson contrast is\n$$\n\\operatorname{OMC}(T)=\\frac{\\lambda_{\\max}(T)-\\lambda_{\\min}(T)}{\\lambda_{\\max}(T)+\\lambda_{\\min}(T)}.\n$$\n\nLet $\\rho$ range over positive definite matrices with $\\operatorname{OMC}(\\rho)=\\delta$, and let $A,B$ range independently over nonzero complex matrices with $\\operatorname{OMC}(|A|)=\\operatorname{OMC}(|B|)=\\eta$. Set\n$$\nL=\\phi_\\rho(|AB^*|),\\qquad\nR=\\tfrac12\\bigl(\\phi_\\rho(A^*A)+\\phi_\\rho(B^*B)\\bigr).\n$$\nThe conjecture states that the supremum of $(L-R)/R$ over all these triples is\n$$\nV_n(\\delta,\\eta)=\\frac{4\\delta\\eta}{1+\\eta^2-2\\delta\\eta}.\n$$",
+      "title": "Sharp two-contrast envelope for the extended Young inequality in even dimensions"
+    },
+    "zh": {
+      "contribution": "目标在每个正偶数维及每组允许的密度和输入模对比度下确定相对违背量的精确上确界。",
+      "credit": "Sami Abdullah Abed、Irina Nikolaeva 和 Andrej Novikov 在 arXiv:2610.34388v1 猜想 11.1 提出等式，并在命题 5.22 证明可达到的下界。固定版本的 TrureTuring 定理给出匹配的普遍上界和完整证明。",
+      "motivation": "扩展 Young 不等式的精确包络刻画非中心密度与非标量输入模共同造成的最大相对违背量。",
+      "statement": "固定正偶数 $n$、密度对比度 $0\\leq\\delta<1$ 和模的对比度 $0\\leq\\eta\\leq1$。在 $M_n(\\mathbb C)$ 上，记 $\\phi_\\rho(X)=\\operatorname{Tr}(\\rho X)$ 和 $|X|=(X^*X)^{1/2}$。非零半正定矩阵 $T$ 的米歇尔逊对比度为\n$$\n\\operatorname{OMC}(T)=\\frac{\\lambda_{\\max}(T)-\\lambda_{\\min}(T)}{\\lambda_{\\max}(T)+\\lambda_{\\min}(T)}.\n$$\n\n令 $\\rho$ 遍历满足 $\\operatorname{OMC}(\\rho)=\\delta$ 的正定矩阵，令 $A,B$ 各自遍历满足 $\\operatorname{OMC}(|A|)=\\operatorname{OMC}(|B|)=\\eta$ 的非零复矩阵。置\n$$\nL=\\phi_\\rho(|AB^*|),\\qquad\nR=\\tfrac12\\bigl(\\phi_\\rho(A^*A)+\\phi_\\rho(B^*B)\\bigr).\n$$\n猜想断言，在所有这些三元组上，$(L-R)/R$ 的上确界为\n$$\nV_n(\\delta,\\eta)=\\frac{4\\delta\\eta}{1+\\eta^2-2\\delta\\eta}.\n$$",
+      "title": "偶数维扩展 Young 不等式的精确双对比度包络"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-092626-F148-EvenTwoContrastYoungEnvelope",
+  "review_scope": {
+    "boundary_cases": "The allowed zero contrasts give supremum zero. The η=1 endpoint admits nonzero singular inputs and recovers Corollary 5.20. Density δ=1 is excluded by the source's positive definite convention.",
+    "correspondence": {
+      "conclusion": "The nonempty and bounded-above set of relative violations has real supremum 4δη/(1+η²−2δη), the value of the witness from Proposition 5.22.",
+      "correspondence": "Use n=2r, identify η with the source's δ′, and use the real parts of weighted traces of positive semidefinite arguments. Positivity of R follows from the density and input domain. Nonemptiness and boundedness make the intended real supremum explicit.",
+      "definitions": "Sections 3.1–3.2 fix the trace, modulus and spectral Michelson contrast. Section 3.4 defines relative violation, Table 3 item 8 sets N=R, and §3.8 fixes the common modulus contrast.",
+      "hypotheses": "Every positive even dimension with positive definite density at contrast 0≤δ<1 and two independent nonzero complex matrix inputs whose moduli both have contrast 0≤η≤1.",
+      "reviewer": "site-review-d2Av6yTtDfZ6w7QTMDDY_5blrHV4TS6ctpSuxz6nfJ4",
+      "scope": "The selected equality is the last clause of Conjecture 11.1 for Table 3 item 8. Conjecture 5.24 concerns positive inputs, and the other four clauses of Conjecture 11.1 address other items.",
+      "source_statement": "ArXiv:2610.34388v1, Conjecture 11.1 final clause, p. 57, https://arxiv.org/html/2610.34388v1#S11.Thmtheorem1. The same equality is conjectured after Proposition 5.22, p. 23, https://arxiv.org/html/2610.34388v1#S5.SS6.p7."
+    },
+    "dependencies": "The frozen proposition imports Mathlib.Analysis.Matrix.Order. The proof adapter imports the pinned TrureTuring module at 837f9c718ae0607cf45876459311ba4677717d22 and invokes its public result.",
+    "domains": "Natural numbers r≥1, complex square matrices indexed by Fin (2*r), and real contrasts and quotient values.",
+    "nonvacuity": "Repeat the witness of Proposition 5.22 with density block diag(κ,1) and A=B given by the swap times diag(ℓ,1), where κ=(1+δ)/(1−δ) and ℓ=(1−η)/(1+η). Its quotient denominator is r(1+κℓ²)>0.",
+    "preparer": "site-publication-20ae4845fc7e8ade4d64faf4cd9616bcb6025bc6",
+    "reviewer": "site-review-d2Av6yTtDfZ6w7QTMDDY_5blrHV4TS6ctpSuxz6nfJ4",
+    "source_sha256": "59bbef1306713ca0138c9050556d5cab59da57259c1a11e039d809ab1475ec3f",
+    "target_digest": "63d95fb0ef6461a9cdf6d899a1868b0d3534ea7fb2bdd72903c9ea94fee7b16d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Sami Abdullah Abed",
+      "Irina Nikolaeva",
+      "Andrej Novikov"
+    ],
+    "locator": "Conjecture 11.1, final clause, p. 57, “the lower bound of Proposition 5.22 is the two-contrast envelope of item 8 for even n.” The same claim follows Proposition 5.22 on p. 23.",
+    "path": "README.md",
+    "prior_credit": "Abed, Nikolaeva and Novikov prove the attainable repeated-block lower bound in Proposition 5.22. Corollary 5.20 gives the unrestricted item-8 envelope and settles the endpoint η=1. TrureTuring proves the matching upper bound and even-dimensional attainment over the full prescribed contrast range in AbedNikolaevaNovikovTwoContrastYoung.result at 837f9c718ae0607cf45876459311ba4677717d22.",
+    "revision": "20ae4845fc7e8ade4d64faf4cd9616bcb6025bc6",
+    "sha256": "59bbef1306713ca0138c9050556d5cab59da57259c1a11e039d809ab1475ec3f"
+  },
+  "source_digest": "59bbef1306713ca0138c9050556d5cab59da57259c1a11e039d809ab1475ec3f",
+  "sources": {
+    "README.md": {
+      "sha256": "59bbef1306713ca0138c9050556d5cab59da57259c1a11e039d809ab1475ec3f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Matrix.Order\n\nopen Matrix\nopen scoped ComplexOrder MatrixOrder\n\n/-- Michelson contrast for a nonzero positive semidefinite matrix. -/\nnoncomputable def youngMichelsonContrast {n : ℕ} (T : Matrix (Fin n) (Fin n) ℂ) : ℝ :=\n  (sSup (spectrum ℝ T) - sInf (spectrum ℝ T)) /\n    (sSup (spectrum ℝ T) + sInf (spectrum ℝ T))\n\n/-- Relative violations of item 8 for triples with the prescribed contrasts. -/\ndef youngTwoContrastValues (n : ℕ) (δ η : ℝ) : Set ℝ :=\n  {v | ∃ (ρ A B : Matrix (Fin n) (Fin n) ℂ),\n    ρ.PosDef ∧ A ≠ 0 ∧ B ≠ 0 ∧\n    youngMichelsonContrast ρ = δ ∧\n    youngMichelsonContrast (CFC.abs A) = η ∧\n    youngMichelsonContrast (CFC.abs B) = η ∧\n    0 < ((ρ * (Aᴴ * A)).trace.re + (ρ * (Bᴴ * B)).trace.re) / 2 ∧\n    v = ((ρ * CFC.abs (A * Bᴴ)).trace.re -\n          ((ρ * (Aᴴ * A)).trace.re + (ρ * (Bᴴ * B)).trace.re) / 2) /\n        (((ρ * (Aᴴ * A)).trace.re + (ρ * (Bᴴ * B)).trace.re) / 2)}\n\n/-- Abed–Nikolaeva–Novikov, Conjecture 11.1, final clause. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (r : ℕ), 1 ≤ r →\n    ∀ (δ : ℝ), 0 ≤ δ → δ < 1 →\n      ∀ (η : ℝ), 0 ≤ η → η ≤ 1 →\n        (youngTwoContrastValues (2 * r) δ η).Nonempty ∧\n        BddAbove (youngTwoContrastValues (2 * r) δ η) ∧\n        sSup (youngTwoContrastValues (2 * r) δ η) = 4 * δ * η / (1 + η ^ 2 - 2 * δ * η)\n",
+    "state": "preparing",
+    "target_digest": "63d95fb0ef6461a9cdf6d899a1868b0d3534ea7fb2bdd72903c9ea94fee7b16d"
+  },
+  "target_id": "proposition"
+}
